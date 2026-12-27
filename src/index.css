@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@theme { --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+html { scroll-behavior: smooth; }
+body { background:#4e050c; color:#FFF6E6; font-family:var(--font-sans); overflow-x:clip; }
+section[id] { scroll-margin-top:80px; }
+.grad-text { background:linear-gradient(100deg,#FFF3DC,#F2B632,#FFD978,#FFF3DC,#FFF3DC); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:pan 9s linear infinite; }
+.grad-border { border:1px solid transparent; background:linear-gradient(#3a060b,#3a060b) padding-box, linear-gradient(135deg,#F2B632,#ffffff14 40%,#ffffff14 65%,#FFF3DC) border-box; }
+.aurora { background:radial-gradient(60% 50% at 15% 20%,#b3121f66,transparent),radial-gradient(45% 45% at 85% 30%,#f2b63226,transparent),radial-gradient(50% 50% at 55% 90%,#e0485426,transparent); animation:drift 14s ease-in-out infinite alternate; mask-image:linear-gradient(#000 60%,transparent 92%); }
+@keyframes pan { to { background-position:300% 0; } }
+@keyframes drift { to { transform:translate3d(3%,-4%,0) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto} .grad-text,.aurora{animation:none} }
+.marquee { animation:marquee 40s linear infinite; }
+.marquee-reverse { animation-direction:reverse; }
+.marquee-wrap:hover .marquee { animation-play-state:paused; }
+@keyframes marquee { to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation:none } .marquee-wrap { overflow-x:auto } }
+.shine::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 35%,#ffffff66 50%,transparent 65%); transform:translateX(-120%); animation:shine 3.5s ease-in-out infinite; pointer-events:none; }
+@keyframes shine { 60%,100% { transform:translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .shine::after { display:none } }
